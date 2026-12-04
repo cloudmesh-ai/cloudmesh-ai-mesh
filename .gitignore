@@ -40,5 +40,6 @@ coverage.xml
 .envrc
 .env
 .flake8
+.secrets.baseline
 litellm_config.yaml
 gui/env
