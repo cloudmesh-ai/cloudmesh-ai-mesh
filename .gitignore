@@ -36,7 +36,8 @@ coverage.xml
 .vscode/
 .idea/
 *.swp
-*.swo.env
-.envrc
-litellm_config.yaml
-gui/env
+39 | *.swo.env
+40 | .envrc
+41 | .env
+42 | litellm_config.yaml
+43 | gui/env
