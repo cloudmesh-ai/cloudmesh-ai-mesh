@@ -1,0 +1,6 @@
+# Configuration for Kimi model in LiteLLM
+- model_name: uva-kimi
+  litellm_params:
+    model: "openai/Kimi K2.5"
+    api_key: os.environ/UVA_KIMI_KEY  # pragma: allowlist secret
+    api_base: https://open-webui.rc.virginia.edu/api
