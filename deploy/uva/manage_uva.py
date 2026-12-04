@@ -6,9 +6,11 @@ import json
 from cloudmesh.ai.common.io import console
 from cloudmesh.ai.common.Shell import Shell
 
+
 def load_config():
     with open("config.json", "r") as f:
         return json.load(f)
+
 
 CONFIG = load_config()
 HOST = "uva"
@@ -45,10 +47,10 @@ def probe_readiness():
                 return True
         except requests.RequestException:
             pass
-        
+
         print(".", end="", flush=True)
         time.sleep(5)
-    
+
     console.error("Timeout waiting for vLLM readiness.")
     return False
 
@@ -59,7 +61,7 @@ def main():
     if not start_vllm():
         console.error("Failed to start vLLM.")
         sys.exit(1)
-    
+
     if not probe_readiness():
         console.error("vLLM failed to become ready.")
         sys.exit(1)

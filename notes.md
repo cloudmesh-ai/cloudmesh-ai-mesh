@@ -3,7 +3,7 @@
 I want to use this setup to run local LLMs for code development. Below is a detailed installation manual for setting up the system without using any paid models, ensuring everything runs locally in user mode.
 
 ## Setup Overview
-With a desktop that has **128GB RAM + RTX 3090 (24GB VRAM)** plus an **NVIDIA Spark**, you can build a very capable fully-local coding assistant stack without paying for APIs. 
+With a desktop that has **128GB RAM + RTX 3090 (24GB VRAM)** plus an **NVIDIA Spark**, you can build a very capable fully-local coding assistant stack without paying for APIs.
 
 ### Core Components:
 - **Inference engine:** [llama.cpp](https://github.com/ggml-org/llama.cpp?utm_source=chatgpt.com) or [vLLM](https://github.com/vllm-project/vllm?utm_source=chatgpt.com)
@@ -33,7 +33,7 @@ Your hardware is ideal for this split:
 | NVIDIA Spark     | Secondary node / experimentation / embeddings / agents |
 
 Main development workflow:
-```         
+```
 VSCode / Neovim
         ↓
 Continue.dev extension
@@ -97,24 +97,24 @@ Avoid Windows for primary inference if possible. You *can* use WSL2, but native 
 ### PART 1 — NVIDIA Drivers + CUDA
 
 #### 1. Update System
-```         
+```
 sudo apt update
 sudo apt upgrade -y
 ```
 
 #### 2. Install NVIDIA Drivers
 Check GPU:
-```         
+```
 lspci | grep -i nvidia
 ```
 Install recommended drivers:
-```         
+```
 sudo ubuntu-drivers autoinstall
 ```
 Reboot.
 
 Verify:
-```         
+```
 nvidia-smi
 ```
 You should see:
@@ -128,11 +128,11 @@ You should see:
 [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads?utm_source=chatgpt.com)
 
 For Ubuntu:
-```         
+```
 sudo apt install nvidia-cuda-toolkit -y
 ```
 Verify:
-```         
+```
 nvcc --version
 ```
 
@@ -141,37 +141,37 @@ nvcc --version
 This is the most important component.
 
 #### Clone
-```         
+```
 git clone https://github.com/ggml-org/llama.cpp
 cd llama.cpp
 ```
 
 #### Build With CUDA
-```         
+```
 cmake -B build \
 -DGGML_CUDA=ON
 cmake --build build -j
 ```
 Verify:
-```         
+```
 ./build/bin/llama-cli --help
 ```
 
 ### PART 4 — Download Models
 
 Create model directory:
-```         
+```
 mkdir -p ~/models
 cd ~/models
 ```
 Install huggingface downloader:
-```         
+```
 pip install -U huggingface_hub
 ```
 
 #### Download Qwen2.5-Coder
 Example:
-```         
+```
 huggingface-cli download \
 Qwen/Qwen2.5-Coder-32B-Instruct-GGUF \
 --include "*Q4_K_M.gguf*" \
@@ -185,7 +185,7 @@ NO system service.
 Manual terminal launch only.
 
 #### Launch llama.cpp OpenAI-Compatible Server
-```         
+```
 cd ~/llama.cpp
 
 ./build/bin/llama-server \
@@ -211,17 +211,17 @@ llama.cpp exposes OpenAI-compatible routes.
 These are the routes you integrate into programs.
 
 #### Base URL
-```         
+```
 http://127.0.0.1:8080
 ```
 
 #### ROUTE: Chat Completions
-```         
+```
 POST /v1/chat/completions
 ```
 Equivalent to OpenAI API.
 Example:
-```         
+```
 curl http://127.0.0.1:8080/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
@@ -237,13 +237,13 @@ curl http://127.0.0.1:8080/v1/chat/completions \
 ```
 
 #### ROUTE: Completions
-```         
+```
 POST /v1/completions
 ```
 Legacy completion endpoint.
 
 #### ROUTE: Embeddings
-```         
+```
 POST /v1/embeddings
 ```
 Useful for:
@@ -252,12 +252,12 @@ Useful for:
 - Codebase indexing
 
 #### ROUTE: Health
-```         
+```
 GET /health
 ```
 
 #### ROUTE: Tokenize
-```         
+```
 POST /tokenize
 ```
 
@@ -267,11 +267,11 @@ Install: [Continue.dev](https://continue.dev?utm_source=chatgpt.com)
 
 #### Continue Config
 Config file:
-```         
+```
 ~/.continue/config.json
 ```
 Example:
-```         
+```
 {
   "models": [
     {
@@ -297,14 +297,14 @@ This gives you ChatGPT-style local UI.
 [Open WebUI GitHub](https://github.com/open-webui/open-webui?utm_source=chatgpt.com)
 Since you do NOT want daemons:
 Run manually:
-```         
+```
 python -m venv venv
 source venv/bin/activate
 
 pip install open-webui
 ```
 Launch:
-```         
+```
 open-webui serve
 ```
 Then connect:
@@ -314,16 +314,16 @@ Then connect:
 
 #### Recommended Runtime Flags
 For 3090:
-```         
+```
 --flash-attn
 ```
 and
-```         
+```
 --cache-type-k q8_0
 --cache-type-v q8_0
 ```
 Example:
-```         
+```
 ./build/bin/llama-server \
   -m model.gguf \
   -ngl 999 \
@@ -358,11 +358,11 @@ Install:
 These all support local OpenAI-compatible endpoints.
 
 ### Aider Configuration
-```         
+```
 pip install aider-chat
 ```
 Run:
-```         
+```
 aider \
   --model openai/qwen \
   --openai-api-base http://127.0.0.1:8080/v1 \
@@ -375,7 +375,7 @@ This gives you:
 
 ### Recommended Final Stack
 #### Minimal Stable Setup
-```         
+```
 llama.cpp
 +
 Qwen2.5-Coder 32B
@@ -386,7 +386,7 @@ VSCode
 ```
 
 #### Best Power User Setup
-```         
+```
 llama.cpp
 +
 Open WebUI
@@ -421,7 +421,7 @@ Avoid:
 llama.cpp directly is cleaner and faster.
 
 ### Recommended Directory Layout
-```         
+```
 ~/ai/
 ├── llama.cpp/
 ├── models/
@@ -432,7 +432,7 @@ llama.cpp directly is cleaner and faster.
 ```
 
 ### Useful Launch Script
-```         
+```
 #!/bin/bash
 
 MODEL=~/models/qwen2.5-coder-32b-q4_k_m.gguf
@@ -446,7 +446,7 @@ MODEL=~/models/qwen2.5-coder-32b-q4_k_m.gguf
   -c 32768
 ```
 Run manually whenever needed:
-```         
+```
 bash start-llm.sh
 ```
 Still usermode only. No daemon.
@@ -456,13 +456,13 @@ Still usermode only. No daemon.
 #### On spark
 
 Create Docker network:
-```         
+```
 docker network create ai-stack
 ```
 
 ### Embedding Server
 Run:
-```         
+```
 docker run -d \
   --name embeddings \
   --gpus all \
@@ -473,7 +473,7 @@ docker run -d \
 ```
 
 ### QDRANT VECTOR DB
-```         
+```
 docker run -d \
   --name qdrant \
   --network ai-stack \
@@ -485,11 +485,11 @@ docker run -d \
 ### Spark APIs
 
 Embeddings:
-```         
+```
 http://spark:8090/embed
 ```
 Qdrant:
-```         
+```
 http://spark:6333
 ```
 
@@ -502,7 +502,7 @@ Install:
 [Continue.dev Docs](https://docs.continue.dev?utm_source=chatgpt.com)
 
 #### Continue Config
-```         
+```
 {
   "models": [
     {
@@ -519,11 +519,11 @@ Install:
 ### PART 12 — AIDER
 
 Install on laptop:
-```         
+```
 pip install aider-chat
 ```
 Run:
-```         
+```
 aider \
   --model openai/qwen \
   --openai-api-base http://white:4000/v1 \
@@ -533,28 +533,28 @@ aider \
 ### PART 13 — USEFUL COMMANDS
 
 #### SSH
-```         
+```
 ssh white
 ssh spark
 ```
 
 #### Check containers
-```         
+```
 docker ps
 ```
 
 #### Logs
-```         
+```
 docker logs llama-qwen
 ```
 
 #### Restart stack
-```         
+```
 docker compose restart
 ```
 
 #### Stop stack
-```         
+```
 docker compose down
 ```
 
@@ -590,29 +590,29 @@ I created a downloadable control-plane package for your laptop that includes:
 Download it here: Download the llm-local control package
 
 After extracting on your laptop:
-```         
+```
 unzip llm-local-control.zip
 cd llm-local-control
 ```
 Recommended destination:
-```         
+```
 mv llm-local-control ~/llm-local
 ```
 Then deploy:
-```         
+```
 cd ~/llm-local
 ./control/deploy.sh
 ```
 Then start the cluster:
-```         
+```
 ./control/start-all.sh
 ```
 Or use the unified command:
-```         
+```
 ./control/ai start
 ```
 Useful commands:
-```         
+```
 ./control/ai status
 ./control/ai logs white llama-qwen
 ./control/ai restart white llama-qwen
@@ -621,7 +621,7 @@ Useful commands:
 Also add that I can call the `ai` command directly without specifying the path.
 
 After moving the package to:
-```         
+```
 ~/llm-local
 ```
 Add the control directory to your shell `PATH`.

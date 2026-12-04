@@ -41,7 +41,7 @@ The system consists of three distinct nodes. You must always be aware of where a
   - `cpu-fallback`: For basic availability.
 
 ## 🛠️ TECHNOLOGY & DEPLOYMENT RULES
-- **Docker First**: All services MUST run in Docker containers. 
+- **Docker First**: All services MUST run in Docker containers.
 - **No Host Pollution**: Avoid suggesting `apt-get` or `pip install` on the host. Use `docker exec` or update the `docker-compose.yml` files.
 - **Explicit Execution**: Every command you generate MUST be prefixed with the target node.
 

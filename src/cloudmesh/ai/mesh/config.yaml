@@ -12,7 +12,7 @@ cloudmesh:
         level: INFO
         json_format: false
         log_dir: ~/.config/cloudmesh/ai/logs
-      
+
       servers:
 
         localhost:
@@ -21,13 +21,13 @@ cloudmesh:
           host: localhost
           model: qwen2.5:32b
           ssh: false
-          system: 
+          system:
             name: "M1 Max 64GB"
             cpu: "Apple M1 Max 10-Core (8 performance cores and 2 efficiency cores)"
             cpu_mem: "64 GiB (Unified Memory System)"
             gpu: "Apple M1 Max 32-Core Integrated GPU"
             gpu_mem: "64 GiB (Coherent Unified Memory Shared with CPU)"
-          port: 
+          port:
             local: 11434
 
         uva:
@@ -39,9 +39,9 @@ cloudmesh:
           system: "4 * A100 80GB"
           model: google/gemma-4-31B-it
           auth_key: "~/gemma/server_master_key.txt"
-          port: 
+          port:
             local: 17704
-        
+
         white:
           enabled: true
           server: ollama
@@ -53,7 +53,7 @@ cloudmesh:
             cpu_mem: "128 GiB"
             gpu: "NVIDIA Corporation GA102 [GeForce RTX 3090] (rev a1)"
             gpu_mem: "24.0 GiB"
-          port: 
+          port:
             remote: 11434
             local: 10005
 
@@ -68,7 +68,6 @@ cloudmesh:
             cpu_mem: "128 GB LPDDR5x (Unified System Memory)"
             gpu: "NVIDIA Blackwell Architecture (Integrated GB10 Superchip)"
             gpu_mem: "128 GB LPDDR5x (Coherent Unified Memory Shared with CPU)"
-          port: 
+          port:
             remote: 11434
             local: 10006
-      

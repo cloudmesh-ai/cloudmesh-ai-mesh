@@ -1,5 +1,6 @@
 from cloudmesh.ai.mesh.config import config
 
+
 class MeshConfigManager:
     """
     Manages configuration for the AI Mesh.

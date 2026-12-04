@@ -1,11 +1,13 @@
 from cloudmesh.ai.common.logging_utils import get_contextual_logger
 from cloudmesh.ai.mesh.config_manager import MeshConfigManager
 from cloudmesh.ai.mesh.servers import OllamaServer, VllmServer
-from cloudmesh.ai.mesh.servers.base import BaseServer
+
+# Unused import removed: BaseServer is not used in this module.
 import concurrent.futures
 import socket
 
 logger = get_contextual_logger("mesh.prober")
+
 
 class MeshProber:
     """
@@ -29,43 +31,45 @@ class MeshProber:
             # Normalize ollama -> ollama
             if server_type == "ollama":
                 server_type = "ollama"
-            
+
             model = details.get("model")
             ssh = details.get("ssh", False)
             port_cfg = details.get("port", {})
-            
+
             # Check for 'enabled' first, then 'on'
             enabled = details.get("enabled", details.get("on", True))
-            
+
             # Handle weird YAML parsing where boolean values might become keys
             if "enabled" not in details and "on" not in details:
                 for k, v in details.items():
                     if isinstance(v, bool) and k not in ["ssh"]:
                         enabled = v
                         break
-            
+
             if isinstance(port_cfg, dict):
                 remote_port = port_cfg.get("remote")
                 local_port = port_cfg.get("local", remote_port)
             else:
                 remote_port = port_cfg
                 local_port = port_cfg
-            
+
             # Use auth_key or api_key from config
             auth_key = details.get("auth_key") or details.get("api_key")
-            
-            nodes_to_probe.append({
-                "hostname": hostname,
-                "host": details.get("host", hostname),
-                "server": server_type,
-                "port": remote_port,
-                "local_port": local_port,
-                "model": model,
-                "auth": "SSH" if ssh else "-",
-                "ssh": ssh,
-                "auth_key": auth_key,
-                "enabled": enabled
-            })
+
+            nodes_to_probe.append(
+                {
+                    "hostname": hostname,
+                    "host": details.get("host", hostname),
+                    "server": server_type,
+                    "port": remote_port,
+                    "local_port": local_port,
+                    "model": model,
+                    "auth": "SSH" if ssh else "-",
+                    "ssh": ssh,
+                    "auth_key": auth_key,
+                    "enabled": enabled,
+                }
+            )
         return nodes_to_probe
 
     def _probe_node(self, node, hello=False) -> dict:
@@ -73,6 +77,7 @@ class MeshProber:
         Probes a single node and returns the result.
         """
         import time
+
         hostname = node["hostname"]
         host = node["host"]
         server_type = node["server"]
@@ -83,20 +88,20 @@ class MeshProber:
         ssh = node["ssh"]
         auth_key = node.get("auth_key")
         enabled = node.get("enabled", True)
-        
+
         # Determine tunnel status
         tunnel_status = "-"
         if ssh:
             try:
                 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
                     s.settimeout(0.1)
-                    if s.connect_ex(('localhost', int(local_port))) == 0:
+                    if s.connect_ex(("localhost", int(local_port))) == 0:
                         tunnel_status = "✓"
                     else:
                         tunnel_status = "✗"
             except Exception:
                 tunnel_status = "✗"
-        
+
         if not enabled:
             return {
                 "hostname": hostname,
@@ -111,7 +116,7 @@ class MeshProber:
                 "hello": "-",
                 "ports": f"R:{remote_port}/L:{local_port}",
                 "enabled": "✗",
-                "tunnel": tunnel_status
+                "tunnel": tunnel_status,
             }
 
         # Initialize server object first to use its connectivity methods
@@ -120,9 +125,23 @@ class MeshProber:
 
         try:
             if server_type == "ollama":
-                server = OllamaServer(host, local_port if not ssh else remote_port, "ollama", auth_key=auth_key, ssh=ssh, timeout=timeout)
+                server = OllamaServer(
+                    host,
+                    local_port if not ssh else remote_port,
+                    "ollama",
+                    auth_key=auth_key,
+                    ssh=ssh,
+                    timeout=timeout,
+                )
             elif server_type == "vllm":
-                server = VllmServer(host, local_port if not ssh else remote_port, "vllm", auth_key=auth_key, ssh=ssh, timeout=timeout)
+                server = VllmServer(
+                    host,
+                    local_port if not ssh else remote_port,
+                    "vllm",
+                    auth_key=auth_key,
+                    ssh=ssh,
+                    timeout=timeout,
+                )
             else:
                 logger.warning(f"Unsupported server type {server_type} for host {host}")
                 return None
@@ -132,17 +151,17 @@ class MeshProber:
 
         # Health check using server's ping method
         health_status = "✓" if server.ping() else "✗"
-        
+
         # Reachability check with auth using server's ping_auth method
         key_status = "-"
         if auth_key:
             key_status = "✓ File" if server.ping_auth() else "✗ File"
-        
+
         # Actual probe for version and models
         try:
             probe_result = server.probe()
             model_status = server.check_model(target_model, probe_result["models"])
-            
+
             # Hello check
             hello_status = "-"
             if hello:
@@ -155,7 +174,7 @@ class MeshProber:
                         hello_status = "✗"
                 except Exception:
                     hello_status = "✗"
-            
+
             return {
                 "hostname": hostname,
                 "host": host,
@@ -169,7 +188,7 @@ class MeshProber:
                 "hello": hello_status,
                 "ports": f"R:{remote_port}/L:{local_port}",
                 "enabled": "✓",
-                "tunnel": tunnel_status
+                "tunnel": tunnel_status,
             }
         except Exception as e:
             logger.error(f"Failed to probe {host}: {e}")
@@ -187,7 +206,7 @@ class MeshProber:
                 "ports": f"R:{remote_port}/L:{local_port}",
                 "error": str(e),
                 "enabled": "✓",
-                "tunnel": tunnel_status
+                "tunnel": tunnel_status,
             }
 
     def probe_all(self, hello=False) -> list:
@@ -197,11 +216,11 @@ class MeshProber:
         nodes = self.get_nodes_to_probe()
         if not nodes:
             return []
-        
+
         with concurrent.futures.ThreadPoolExecutor() as executor:
             # Use submit to pass the hello flag
             futures = [executor.submit(self._probe_node, node, hello) for node in nodes]
             results = [f.result() for f in futures]
-        
+
         # Filter out None results (from unsupported server types)
         return [r for r in results if r is not None]

@@ -1,9 +1,11 @@
 from .base import BaseServer
-import requests
+
+# Unused import removed: requests is not directly used in this module (BaseServer handles HTTP requests).
 from cloudmesh.ai.common.io import console
 from cloudmesh.ai.common.logging_utils import get_contextual_logger
 
 logger = get_contextual_logger("mesh.servers.vllm")
+
 
 class VllmServer(BaseServer):
     """vLLM server probe implementation."""
@@ -21,26 +23,16 @@ class VllmServer(BaseServer):
     def probe(self) -> dict:
         try:
             models = self.get_models()
-            
+
             # vLLM doesn't have a standard /version endpoint like Ollama
             # Often the model name is the primary identifier
             version = models[0] if models else "Unknown"
 
-            return {
-                "status": "up",
-                "version": version,
-                "models": models,
-                "error": None
-            }
+            return {"status": "up", "version": version, "models": models, "error": None}
         except Exception as e:
             # Use console.error instead of logger to avoid the context_id logging error
             console.error(f"Failed to get models from vLLM on {self.host}: {e}")
-            return {
-                "status": "down",
-                "version": "N/A",
-                "models": [],
-                "error": str(e)
-            }
+            return {"status": "down", "version": "N/A", "models": [], "error": str(e)}
 
     def send_hello(self, model: str) -> bool:
         """Sends a 'hello' prompt to the vLLM server."""
@@ -54,15 +46,9 @@ class VllmServer(BaseServer):
     def send(self, model: str, msg: str) -> str:
         """Sends a message to the vLLM server and returns the response."""
         try:
-            data = {
-                "model": model,
-                "messages": [
-                    {"role": "user", "content": msg}
-                ]
-            }
+            data = {"model": model, "messages": [{"role": "user", "content": msg}]}
             response = self._post("/v1/chat/completions", data)
             return response["choices"][0]["message"]["content"]
         except Exception as e:
             logger.error(f"Failed to send message to vLLM on {self.host}: {e}")
             return f"Error: {e}"
-

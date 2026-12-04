@@ -1,9 +1,10 @@
-from cloudmesh.ai.common.ssh.tunnel import Tunnel
+# Unused import removed: Tunnel is not used directly in this module.
 from cloudmesh.ai.mesh.config_manager import MeshConfigManager
 from cloudmesh.ai.common.logging_utils import get_contextual_logger
 import os
 
 logger = get_contextual_logger("mesh.tunnel_manager")
+
 
 class TunnelManager:
     """Manages SSH tunnels for AI Mesh servers."""
@@ -20,7 +21,9 @@ class TunnelManager:
 
         cfg = servers[hostname]
         if not cfg.get("ssh", False):
-            raise ValueError(f"SSH is not enabled for host {hostname} in configuration.")
+            raise ValueError(
+                f"SSH is not enabled for host {hostname} in configuration."
+            )
 
         return cfg
 
@@ -35,21 +38,19 @@ class TunnelManager:
         print("DEBUG: TUNNEL", local_port, hostname, remote_port)
 
         if not local_port or not remote_port:
-            raise ValueError(f"Missing local or remote port configuration for {hostname}.")
+            raise ValueError(
+                f"Missing local or remote port configuration for {hostname}."
+            )
 
         if hostname in self.tunnels and self.tunnels[hostname].is_active():
             logger.warn(f"Tunnel for {hostname} is already running.")
             return True
 
-
         command = f"ssh -f -N -L {local_port}:localhost:{remote_port} {hostname}"
-        print (command) 
-        os.system (command)
+        print(command)
+        os.system(command)
 
         return True
-
-
-
 
     def stop(self, hostname: str) -> bool:
         """Stops the tunnel for the specified hostname."""
@@ -83,6 +84,6 @@ class TunnelManager:
                     "local_port": tunnel.local_port,
                     "remote_port": tunnel.remote_port,
                     "remote_host": tunnel.remote_host,
-                    "ssh_host": tunnel.ssh_host
+                    "ssh_host": tunnel.ssh_host,
                 }
         return active_tunnels

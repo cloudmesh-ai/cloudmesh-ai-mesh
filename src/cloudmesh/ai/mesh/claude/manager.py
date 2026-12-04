@@ -14,6 +14,7 @@ from cloudmesh.ai.common.logging_utils import get_contextual_logger
 
 logger = get_contextual_logger("common.claude.manager")
 
+
 class ClaudeManager:
     """Manages Claude AI settings and credentials."""
 
@@ -26,22 +27,26 @@ class ClaudeManager:
             config_dir: Optional override for the configuration directory.
         """
         self.hostname = hostname
-        
+
         if config_dir:
             self.config_dir = config_dir
         else:
             # 1. Try the standard user-specific path: ~/.cloudmesh/ai/{hostname}/claude
             user_path = Path("~/.cloudmesh/ai").expanduser() / hostname / "claude"
-            
+
             # 2. Fallback to the discovered development path if the user path doesn't exist
-            dev_path = Path("/Users/grey/work/cloudmesh-ai-mesh/src/cloudmesh/ai/mesh/claude")
-            
+            dev_path = Path(
+                "/Users/grey/work/cloudmesh-ai-mesh/src/cloudmesh/ai/mesh/claude"
+            )
+
             if user_path.exists():
                 self.config_dir = str(user_path)
             else:
                 self.config_dir = str(dev_path)
-        
-        logger.debug(f"ClaudeManager initialized for host {hostname} using config dir: {self.config_dir}")
+
+        logger.debug(
+            f"ClaudeManager initialized for host {hostname} using config dir: {self.config_dir}"
+        )
 
     def get_settings(self) -> Dict[str, Any]:
         """
@@ -114,7 +119,7 @@ class ClaudeManager:
         try:
             # Prepare new content as a sorted JSON string for consistent diffing
             new_content = json.dumps(data, indent=2, sort_keys=True)
-            
+
             # Read existing content
             existing_content = ""
             if os.path.exists(path):
@@ -122,7 +127,9 @@ class ClaudeManager:
                     existing_content = readfile(path)
                     # To avoid formatting differences, re-serialize the existing data
                     existing_data = json.loads(existing_content)
-                    existing_content = json.dumps(existing_data, indent=2, sort_keys=True)
+                    existing_content = json.dumps(
+                        existing_data, indent=2, sort_keys=True
+                    )
                 except Exception:
                     # If existing file is not valid JSON, treat as empty for diffing
                     existing_content = ""
@@ -138,15 +145,19 @@ class ClaudeManager:
                 new_content.splitlines(),
                 fromfile="Existing",
                 tofile="New",
-                lineterm=""
+                lineterm="",
             )
             for line in diff:
                 print(line)
             print("---------------------------------------")
 
             # Ask for confirmation
-            confirm = input(f"Would you like to save these changes to {label}? (y/n): ").strip().lower()
-            if confirm == 'y':
+            confirm = (
+                input(f"Would you like to save these changes to {label}? (y/n): ")
+                .strip()
+                .lower()
+            )
+            if confirm == "y":
                 writefile(path, new_content)
                 return f"{label} saved successfully to {path}."
             else:

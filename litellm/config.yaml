@@ -1,0 +1,161 @@
+model_list:
+
+  - model_name: claude-opus-5-5
+    litellm_params:
+      model: openai/google/gemma-4-31B-it
+      api_base: http://host.docker.internal:17704/v1
+      api_key: os.environ/UVA_VLLM_MASTER_KEY
+
+  - model_name: claude-3-5-sonnet-20241022
+    litellm_params:
+      model: openai/google/gemma-4-31B-it
+      api_base: http://host.docker.internal:17704/v1
+      api_key: os.environ/UVA_VLLM_MASTER_KEY
+
+  - model_name: claude-3-5-sonnet
+    litellm_params:
+      model: openai/google/gemma-4-31B-it
+      api_base: http://host.docker.internal:17704/v1
+      api_key: os.environ/UVA_VLLM_MASTER_KEY
+
+  - model_name: claude-3-5-haiku-20241022
+    litellm_params:
+      model: openai/google/gemma-4-31B-it
+      api_base: http://host.docker.internal:17704/v1
+      api_key: os.environ/UVA_VLLM_MASTER_KEY
+
+  - model_name: claude-3-5-haiku
+    litellm_params:
+      model: openai/google/gemma-4-31B-it
+      api_base: http://host.docker.internal:17704/v1
+      api_key: os.environ/UVA_VLLM_MASTER_KEY
+
+  - model_name: nvidia-deepseek-v4.1
+    litellm_params:
+      model: openai/deepseek-ai/deepseek-v4.1-flash
+      api_base: https://integrate.api.nvidia.com/v1
+      api_key: os.environ/NVIDIA_API_KEY_DEEPSEEK
+
+  - model_name: nvidia-nemotron-3.5
+    litellm_params:
+      model: nvidia_nim/nvidia/nemotron-3.5-lightning-30b-a3b
+      api_key: os.environ/NVIDIA_NIM_API_KEY
+      temperature: 1
+      top_p: 0.95
+
+  - model_name: a100-2-gemma4-31b
+    litellm_params:
+      model: openai/google/gemma-4-31B-it
+      api_base: http://host.docker.internal:17702/v1
+      api_key: os.environ/UVA_VLLM_MASTER_KEY
+
+  - model_name: a100-4-gemma4-31b
+    litellm_params:
+      model: openai/google/gemma-4-31B-it
+      api_base: http://host.docker.internal:17704/v1
+      api_key: os.environ/UVA_VLLM_MASTER_KEY
+
+  - model_name: jetstream-gpt-oss-120b
+    litellm_params:
+      model: openai/gpt-oss-120b
+      api_base: https://llm.jetstream-cloud.org/api
+      api_key: os.environ/JETSTREAM_API_KEY
+
+  - model_name: jetstream-gemma4
+    litellm_params:
+      model: openai/gemma-4-31b-it
+      api_base: https://llm.jetstream-cloud.org/api
+      api_key: os.environ/JETSTREAM_API_KEY
+
+  - model_name: jetstream-muse-glimmer
+    litellm_params:
+      model: openai/muse-glimmer
+      api_base: https://llm.jetstream-cloud.org/api/
+      api_key: os.environ/JETSTREAM_API_KEY
+
+  - model_name: jetstream-qwen3
+    litellm_params:
+      model: openai/qwen-3.8-27b
+      api_base: https://llm.jetstream-cloud.org/api/
+      api_key: os.environ/JETSTREAM_API_KEY
+
+  - model_name: mac-gpt-oss:20b
+    litellm_params:
+      model: ollama/qwen3-coder:latest
+      api_base: http://host.docker.internal:11434
+
+  - model_name: mac-qwen2
+    litellm_params:
+      model: ollama/qwen2.5:32b
+      api_base: http://host.docker.internal:11434
+
+  - model_name: mac-qwen3-coder
+    litellm_params:
+      model: ollama/qwen3-coder:latest
+      api_base: http://host.docker.internal:11434
+
+  - model_name: mac-ollama-gemma4-26b
+    litellm_params:
+      model: ollama/gemma4:26b
+      api_base: http://host.docker.internal:11434
+
+  - model_name: mac-qwen2.5-32b
+    litellm_params:
+      model: ollama/qwen2.5:32b
+      api_base: http://host.docker.internal:11434
+
+  - model_name: spark-deepseek-r1:32b
+    litellm_params:
+      model: ollama/deepseek-r1:32b
+      api_base: http://host.docker.internal:10001
+      supports_function_calling: false
+      drop_params: true
+
+  - model_name: white-qwen3-coder:30b
+    litellm_params:
+      model: ollama/qwen3-coder:30b
+      api_base: http://host.docker.internal:10001
+
+  - model_name: gemini-flash-direct
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+
+  - model_name: groq-direct
+    litellm_params:
+      model: groq/llama-3.3-70b-versatile
+      api_key: os.environ/GROQ_API_KEY
+
+  - model_name: uva-kimi
+    litellm_params:
+      model:  "openai/Kimi K2.5"
+      api_key: os.environ/UVA_KIMI_KEY
+      api_base: https://open-webui.rc.virginia.edu/api
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  disable_env_credential_login: false
+
+router_settings:
+  redis_host: os.environ/REDIS_HOST
+  redis_port: os.environ/REDIS_PORT
+
+litellm_settings:
+  cache: true
+  cache_params:
+    type: redis
+    host: os.environ/REDIS_HOST
+    port: os.environ/REDIS_PORT
+  drop_params: true
+
+teams:
+  - team_id: "87ef1c4d-0a3b-4a66-a2f0-5e5102e61e9e"
+    max_budget: 0.0
+    budget_duration: "30d"
+    tpm_limit: 30000
+    rpm_limit: 15
+    models:
+      - cloud-nvidia-llama3-70b
+      - claude-3-5-sonnet
+      - claude-3-5-haiku
+      - claude-opus-5-5

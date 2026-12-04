@@ -1,23 +1,25 @@
 import yaml
 import importlib.resources
 from pathlib import Path
-from typing import Any, Dict, Optional
+
+# Unused typing imports removed (Any, Dict, Optional) as they are not referenced in this module.
 from cloudmesh.ai.common.config import Config
 from cloudmesh.ai.common import logging as ai_log
 
 logger = ai_log.get_logger("mesh")
 
+
 class MeshConfig(Config):
     """Configuration for the AI Mesh cluster."""
-    
+
     # Prefer the detailed directory structure, fallback to the flat file
     CONFIG_PATHS = [
         Path("~/.config/cloudmesh/ai/mesh/config.yaml").expanduser(),
         Path("~/.config/cloudmesh/ai-mesh.yaml").expanduser(),
     ]
-    
+
     DEFAULTS = {}
-    
+
     SCHEMA = {
         "cloudmesh.ai.mesh.servers.inference.server": {"type": str},
         "cloudmesh.ai.mesh.servers.inference.port": {"type": int},
@@ -40,10 +42,12 @@ class MeshConfig(Config):
                         # logger.info(f"Loaded local workspace config from: {local_config_path}")
         except Exception as e:
             logger.warning(f"Could not load local workspace config: {e}")
-        
+
         # 2. Fallback to bundled config.yaml using importlib.resources
         try:
-            config_path = importlib.resources.files("cloudmesh.ai.mesh").joinpath("config.yaml")
+            config_path = importlib.resources.files("cloudmesh.ai.mesh").joinpath(
+                "config.yaml"
+            )
             with config_path.open("r") as f:
                 bundled_data = yaml.safe_load(f)
                 if bundled_data:
@@ -53,7 +57,7 @@ class MeshConfig(Config):
                             self.data[k] = v
         except Exception as e:
             logger.warning(f"Could not load bundled config config.yaml: {e}")
-        
+
         # 3. Load user overrides from the config paths (in order of preference)
         for path in self.CONFIG_PATHS:
             if path.exists():
@@ -64,7 +68,7 @@ class MeshConfig(Config):
                             self.data.update(user_config)
                 except Exception as e:
                     logger.warning(f"Could not load user config file {path}: {e}")
-        
+
         # 4. Apply logging configuration to ai-common logging system
         self._apply_logging_config()
 
@@ -77,6 +81,7 @@ class MeshConfig(Config):
                 ai_log._logging_config.update(logging_cfg)
         except Exception as e:
             logger.warning(f"Failed to apply logging config: {e}")
+
 
 # Singleton instance for easy access
 config = MeshConfig()

@@ -10,4 +10,3 @@ alias gemma4-stop='sudo -n "$CMC" llm stop uva.gemma4 --port 17704'
 
 alias gemma2='sudo -n "$CMC" vpn +; "$CMC" llm start uva.gemma2 --port 17702'
 alias gemma4='sudo -n "$CMC" vpn +; "$CMC" llm start uva.gemma4 --port 17704'
-

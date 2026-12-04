@@ -117,8 +117,8 @@ When giving instructions:
 
 **Always structure responses as:**
 
-🖥️ WHITE (RTX 3090 node)  
-⚡ SPARK (fallback node)  
+🖥️ WHITE (RTX 3090 node)
+⚡ SPARK (fallback node)
 💻 LAPTOP (control plane)
 
 and clearly separate commands per machine.

@@ -1,7 +1,9 @@
 import argparse
-import sys
+
+# Unused imports removed: sys and console were imported but not used in this script.
+# The console import is not required as the script currently does not use it.
 from cloudmesh.ai.common.Shell import Shell
-from cloudmesh.ai.common.io import console
+
 
 def main():
     parser = argparse.ArgumentParser(description="CloudMesh-AI Cluster Manager")
@@ -18,7 +20,9 @@ def main():
 
     # Models command
     model_parser = subparsers.add_parser("models", help="Manage models on the nodes")
-    model_parser.add_argument("action", choices=["download", "list", "delete"], help="Action to perform")
+    model_parser.add_argument(
+        "action", choices=["download", "list", "delete"], help="Action to perform"
+    )
     model_parser.add_argument("node", help="Node to target (white, spark, both)")
     model_parser.add_argument("model_id", help="The HuggingFace model ID")
 
@@ -40,6 +44,7 @@ def main():
         Shell.live("python3 deploy/uva/stream_logs.py")
     else:
         parser.print_help()
+
 
 if __name__ == "__main__":
     main()

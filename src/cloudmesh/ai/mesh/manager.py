@@ -3,6 +3,7 @@ from cloudmesh.ai.mesh.config_manager import MeshConfigManager
 
 logger = get_contextual_logger("mesh.manager")
 
+
 class MeshManager:
     """
     Manages high-level operations and observation of the AI Mesh.
@@ -21,7 +22,7 @@ class MeshManager:
             "primary_node": "WHITE (RTX 3090)",
             "fallback_node": "SPARK (CPU/Lightweight GPU)",
             "control_plane": "LAPTOP",
-            "api_gateway": "LiteLLM (port 4000)"
+            "api_gateway": "LiteLLM (port 4000)",
         }
 
     def get_gpu_status(self) -> list:
@@ -30,6 +31,7 @@ class MeshManager:
         """
         try:
             from cloudmesh.ai.hpc.hpc import Hpc
+
             hpc = Hpc()
             return hpc.get_cluster_gpu_usage()
         except ImportError:
@@ -45,6 +47,7 @@ class MeshManager:
         """
         try:
             from cloudmesh.ai.hpc.hpc import Hpc
+
             hpc = Hpc()
             hpc.check()
             return True

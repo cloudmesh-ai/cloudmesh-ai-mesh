@@ -18,7 +18,7 @@ Where:
 
 The command now supports multiple actions:
 1. **Start**: Create SSH tunnels for specific hosts or all SSH-enabled hosts
-2. **Stop**: Terminate SSH tunnels for specific hosts or all active tunnels  
+2. **Stop**: Terminate SSH tunnels for specific hosts or all active tunnels
 3. **Status**: Check the status of specific tunnels or all active tunnels
 
 ### Examples
@@ -59,7 +59,7 @@ white:
     cpu_mem: "128 GiB"
     gpu: "NVIDIA Corporation GA102 [GeForce RTX 3090] (rev a1)"
     gpu_mem: "24.0 GiB"
-  port: 
+  port:
     remote: 11434
     local: 10005
 ```
@@ -76,7 +76,7 @@ white:
 
 The implementation includes:
 1. `TunnelManager` class in `src/cloudmesh/ai/mesh/tunnel_manager.py`
-2. `Tunnel` class in `src/cloudmesh/ai/common/ssh/tunnel.py` 
+2. `Tunnel` class in `src/cloudmesh/ai/common/ssh/tunnel.py`
 3. Enhanced CLI command registration in `src/cloudmesh/ai/command/mesh.py`
 
 ### Security Considerations

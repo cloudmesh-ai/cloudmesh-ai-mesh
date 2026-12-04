@@ -11,8 +11,9 @@ TWINE        := $(PYTHON) -m twine
 VERSION_FILE := VERSION
 GIT          := git
 PYENVVERSION := $(shell pyenv version-name)
-
-.PHONY: help install clean build test reinstall \ doc view check tag release test-html test-cov setup-test uninstall-all tmp-setup doc view publish
+.PHONY: help install clean build test reinstall \
+  doc view check tag release test-html test-cov setup-test uninstall-all tmp-setup doc view publish \
+  precommit ensure-precommit install-precommit-hook run-precommit
 
 help:
 	@echo
@@ -31,6 +32,7 @@ help:
 	@echo "  doc           - Build documentation using mkdocs"
 	@echo "  view          - Preview documentation locally"
 	@echo "  view          - Start documentation server"
+	@echo "  precommit      - Install pre-commit (if missing) and run all hooks"
 	@echo
 	@echo "  publish       - Deploy documentation to GitHub Pages"
 
@@ -55,6 +57,28 @@ test-cov:
 
 setup-test:
 	$(PIP) install pytest pytest-mock pytest-cov pytest-html
+
+# -------------------------------------------------------------------
+# Pre-commit handling
+# -------------------------------------------------------------------
+
+# Ensure the `pre-commit` binary is available, installing it into the
+# current Python environment if necessary.
+ensure-precommit:
+	@command -v pre-commit >/dev/null 2>&1 || $(PYTHON) -m pip install pre-commit
+
+# Install the pre‑commit git hook for the repository.
+install-precommit-hook: ensure-precommit
+	@pre-commit install
+
+# Run all pre‑commit hooks against the entire code base. Useful for CI or
+# a manual sanity check before committing.
+run-precommit: install-precommit-hook
+	@pre-commit run --all-files
+
+# Convenience target that ensures pre‑commit is installed, installs the hook,
+# and then runs all checks.
+precommit: run-precommit
 
 # --- BUILD AND VALIDATE ---
 
